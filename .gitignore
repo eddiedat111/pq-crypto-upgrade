@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.key.json
+key.json
+key.pub.json
+pending.json
+signed.json
+attestation.json
+.env
+.DS_Store

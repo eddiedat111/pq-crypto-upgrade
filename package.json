@@ -1,0 +1,57 @@
+{
+  "name": "pq-crypto-upgrade",
+  "version": "0.1.0",
+  "description": "Easy post-quantum (ML-DSA-65) upgrade toolkit for crypto: signing library, CLI, and hybrid EVM migration attestations. Unaudited v0.1.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test",
+    "bench": "npm run build && node scripts/bench.mjs"
+  },
+  "keywords": [
+    "post-quantum",
+    "ml-dsa",
+    "dilithium",
+    "crypto",
+    "ethereum",
+    "migration",
+    "fips-204"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "^0.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "pq-crypto": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "README.vi.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eddiedat111/pq-crypto-upgrade.git"
+  },
+  "homepage": "https://github.com/eddiedat111/pq-crypto-upgrade"
+}
