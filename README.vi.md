@@ -35,29 +35,26 @@ Chúng lớn hơn nhiều so với ECDSA/Ed25519, nên hãy tính trước vào 
 
 ## Bắt đầu nhanh
 
-Cần Node >= 20. Gói chưa có trên npm, nên build từ mã nguồn:
+Cần Node >= 20. Gói chưa có trên npm. Cài từ GitHub trong dự án của bạn:
 
 ```bash
-git clone https://github.com/eddiedat111/pq-crypto-upgrade
-cd pq-crypto-upgrade
-npm ci
-npm run build
+npm install github:eddiedat111/pq-crypto-upgrade
 ```
 
-Các ví dụ gọi `node dist/cli.js` để chạy được ngay; muốn có lệnh `pq-crypto` thì chạy `npm link` trước.
+npm tự build TypeScript trong lúc cài. Các ví dụ dưới đây chạy CLI đã cài bằng `npx pq-crypto`.
 
 ```bash
 read -rsp 'Keystore password: ' PQ_CRYPTO_PASSWORD; echo
 export PQ_CRYPTO_PASSWORD
 
-node dist/cli.js keygen --out key.json --public-out key.pub.json
-node dist/cli.js inspect --public key.pub.json
+npx pq-crypto keygen --out key.json --public-out key.pub.json
+npx pq-crypto inspect --public key.pub.json
 
-node dist/cli.js sign --key key.json --message "hello" \
+npx pq-crypto sign --key key.json --message "hello" \
   --namespace eip155:1 --account 0x... --nonce 1 --expires-in 3600 \
   --out signed.json
 
-node dist/cli.js verify --signed signed.json
+npx pq-crypto verify --signed signed.json
 ```
 
 Thay `0x...` bằng tài khoản mà statement nói tới. Dùng `--file message.txt` thay cho `--message` để ký nội dung file, và `--purpose` để đổi mục đích mặc định `"message"`. `keygen` cần `PQ_CRYPTO_PASSWORD` trừ khi bạn truyền `--unencrypted` (chỉ cho dev).
@@ -65,16 +62,27 @@ Thay `0x...` bằng tài khoản mà statement nói tới. Dùng `--file message
 Với attestation lai qua CLI, CLI in ra đúng thông điệp cần ký, bạn ký trong ví của mình rồi đưa chữ ký lại:
 
 ```bash
-node dist/cli.js attestation-message --key key.json --chain-id 1 \
+npx pq-crypto attestation-message --key key.json --chain-id 1 \
   --account 0x... --nonce 1 --expires-in 86400 --out pending.json
 
-node dist/cli.js attestation-complete --pending pending.json \
+npx pq-crypto attestation-complete --pending pending.json \
   --evm-signature 0x... --out attestation.json
 
-node dist/cli.js attestation-verify --file attestation.json
+npx pq-crypto attestation-verify --file attestation.json
 ```
 
 Hãy đọc thông điệp trước khi ký, kiểm tra đúng chuỗi, tài khoản và fingerprint. Attestation chỉ là bằng chứng liên kết hai khóa; nó không thay đổi gì trên chuỗi cho tới khi có thứ gì đó thực thi nó.
+
+### Sửa mã nguồn
+
+Clone kho mã nếu bạn muốn sửa code hoặc chạy test:
+
+```bash
+git clone https://github.com/eddiedat111/pq-crypto-upgrade
+cd pq-crypto-upgrade
+npm ci
+npm test
+```
 
 ## Thư viện
 

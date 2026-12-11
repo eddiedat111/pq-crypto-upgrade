@@ -37,16 +37,13 @@ This README claims no benchmark timings, since timings depend on your machine. R
 
 ## Quickstart (5 minutes)
 
-Requires Node >= 20. The package is not yet on npm, so build from source:
+Requires Node >= 20. The package is not on npm yet. Install it from GitHub in your project:
 
 ```bash
-git clone https://github.com/eddiedat111/pq-crypto-upgrade
-cd pq-crypto-upgrade
-npm ci
-npm run build
+npm install github:eddiedat111/pq-crypto-upgrade
 ```
 
-Examples below call `node dist/cli.js` so they work as-is. If you prefer a `pq-crypto` command, run `npm link` first.
+npm builds the TypeScript during the install. The examples below run the installed CLI with `npx pq-crypto`.
 
 Set a keystore password without putting it in your shell history:
 
@@ -58,14 +55,14 @@ export PQ_CRYPTO_PASSWORD
 Generate a key, inspect it, sign a statement, and verify it:
 
 ```bash
-node dist/cli.js keygen --out key.json --public-out key.pub.json
-node dist/cli.js inspect --public key.pub.json
+npx pq-crypto keygen --out key.json --public-out key.pub.json
+npx pq-crypto inspect --public key.pub.json
 
-node dist/cli.js sign --key key.json --message "hello" \
+npx pq-crypto sign --key key.json --message "hello" \
   --namespace eip155:1 --account 0x... --nonce 1 --expires-in 3600 \
   --out signed.json
 
-node dist/cli.js verify --signed signed.json
+npx pq-crypto verify --signed signed.json
 ```
 
 Replace `0x...` with the account the statement is about. Use `--file message.txt` instead of `--message` to sign file contents, and `--purpose` to set a purpose other than the default `"message"`. `keygen` requires `PQ_CRYPTO_PASSWORD` unless you pass `--unencrypted` (development only).
@@ -76,18 +73,29 @@ The CLI never asks for your EVM private key. It prints the exact human-readable 
 
 ```bash
 # 1. Create the pending attestation and print the message to sign
-node dist/cli.js attestation-message --key key.json --chain-id 1 \
+npx pq-crypto attestation-message --key key.json --chain-id 1 \
   --account 0x... --nonce 1 --expires-in 86400 --out pending.json
 
 # 2. Sign the printed message in your wallet (EIP-191 signMessage), then:
-node dist/cli.js attestation-complete --pending pending.json \
+npx pq-crypto attestation-complete --pending pending.json \
   --evm-signature 0x... --out attestation.json
 
 # 3. Verify both signatures, the recovered EVM address, and expiry
-node dist/cli.js attestation-verify --file attestation.json
+npx pq-crypto attestation-verify --file attestation.json
 ```
 
 Read the message before signing it, and check that the chain, account, and fingerprint are the ones you intend. This attestation is evidence of a link between two keys. It changes nothing on-chain until something enforces it.
+
+### Work on the code
+
+Clone the repository if you want to change the code or run the tests:
+
+```bash
+git clone https://github.com/eddiedat111/pq-crypto-upgrade
+cd pq-crypto-upgrade
+npm ci
+npm test
+```
 
 ## Library
 
