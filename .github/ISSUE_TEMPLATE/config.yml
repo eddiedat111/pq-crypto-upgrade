@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/eddiedat111/pq-crypto-upgrade/security/advisories/new
+    about: Use private reporting for security problems. Read SECURITY.md first, and never include a real key or seed phrase.
+  - name: Ask a question or discuss a design
+    url: https://github.com/eddiedat111/pq-crypto-upgrade/discussions
+    about: Questions about migration design, chains, and trade-offs fit better in Discussions than in an issue.

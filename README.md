@@ -156,6 +156,10 @@ v0.1 is unaudited and dev/testnet-oriented. The underlying primitives come from 
 
 Never share a secret key, keystore password, or seed phrase in an issue, pull request, or log. See [SECURITY.md](SECURITY.md).
 
+## Contributing
+
+Issues, examples, tests, and documentation fixes are welcome, and you do not need an invitation. Start with [CONTRIBUTING.md](CONTRIBUTING.md), look at the [open issues](https://github.com/eddiedat111/pq-crypto-upgrade/issues), or ask in [Discussions](https://github.com/eddiedat111/pq-crypto-upgrade/discussions) if you are unsure where a change belongs. Security problems go through private reporting, as [SECURITY.md](SECURITY.md) describes.
+
 ## License
 
 [MIT](LICENSE)

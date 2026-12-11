@@ -1,0 +1,40 @@
+name: Feature or integration proposal
+description: A change to the library, the CLI, or a wallet or chain integration
+title: "[Proposal] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        v0.1 is unaudited and meant for dev and testnet work. Cryptography comes from the noble libraries and Node's built-in crypto, so proposals that add a signature scheme, hash, KDF, or cipher written in this repo will be declined. The same goes for anything that asks users for an EVM private key or seed phrase.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and where does the current code stop you?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The smallest change that would solve it. Name new dependencies if there are any.
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security effect
+      description: Does this change a format, a guarantee, a default, or what a verifier has to check? Say so plainly.
+    validations:
+      required: true
+  - type: dropdown
+    id: willing
+    attributes:
+      label: Would you send the pull request?
+      options:
+        - Yes
+        - I can help with tests or documentation
+        - No, I am reporting the need
+    validations:
+      required: true

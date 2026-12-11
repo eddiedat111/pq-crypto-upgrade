@@ -97,6 +97,10 @@ Ví dụ TypeScript đầy đủ nằm trong [README tiếng Anh](README.md#libr
 
 Định dạng có thể thay đổi trước v1.0. Không bao giờ chia sẻ khóa bí mật, mật khẩu keystore hay seed phrase trong issue, pull request hoặc log.
 
+## Đóng góp
+
+Ai cũng đóng góp được, không cần lời mời. Đọc [CONTRIBUTING.md](CONTRIBUTING.md) trước, xem các [issue đang mở](https://github.com/eddiedat111/pq-crypto-upgrade/issues), hoặc hỏi trong [Discussions](https://github.com/eddiedat111/pq-crypto-upgrade/discussions) nếu chưa chắc thay đổi của bạn nên nằm ở đâu. Vấn đề bảo mật gửi qua kênh báo cáo riêng theo [SECURITY.md](SECURITY.md), đừng đăng khóa thật ở bất cứ đâu.
+
 ## Giấy phép
 
 [MIT](LICENSE)

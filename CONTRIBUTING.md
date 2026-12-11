@@ -2,6 +2,10 @@
 
 This is a small, unaudited, dev/testnet-oriented toolkit. Keep it small, keep claims accurate, and do not add cryptography of your own.
 
+Anyone can contribute. You do not need an invitation, and you do not need to ask before fixing a typo or a broken command. Open work is in [issues](https://github.com/eddiedat111/pq-crypto-upgrade/issues), with smaller tasks labelled `good first issue`. Questions about design belong in [Discussions](https://github.com/eddiedat111/pq-crypto-upgrade/discussions). Conduct is covered in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+Work that fits here: tests, documentation, examples, wallet and chain integrations that keep private keys in the wallet, and research notes with sources and measurements. Work that does not fit: new cryptographic primitives, custody or wallet features, token or trading code, untested contracts, and changes that make the documentation claim more than the code does.
+
 ## Rules
 
 - No hand-rolled primitives. Cryptography comes from `@noble/post-quantum`, `@noble/curves`, `@noble/hashes`, and Node's built-in `crypto`. A pull request that implements a signature scheme, hash, KDF, or cipher in this repo will not be merged.
@@ -13,25 +17,29 @@ This is a small, unaudited, dev/testnet-oriented toolkit. Keep it small, keep cl
 
 ## Getting set up
 
-Requires Node >= 20.
+Requires Node >= 20. Fork the repository on GitHub first, then clone your fork:
 
 ```bash
-git clone https://github.com/eddiedat111/pq-crypto-upgrade
+git clone https://github.com/YOUR-USERNAME/pq-crypto-upgrade
 cd pq-crypto-upgrade
+git remote add upstream https://github.com/eddiedat111/pq-crypto-upgrade
 npm ci
-npm run build
 npm test
 ```
+
+The tests should pass before you change anything. If they do not, open a bug report with your Node version and the failing output instead of working around it.
 
 Run `npm run bench` if you need local timings. Do not commit benchmark numbers as if they were universal; if a pull request depends on performance, state the machine and how you measured.
 
 ## Making a change
 
-1. Open an issue first for anything that changes a format, adds a dependency, or widens scope. Small fixes and documentation corrections can go straight to a pull request.
-2. Keep the change focused. One concern per pull request.
-3. Add or update tests. For validation and verification code, negative tests matter most: expired statements, wrong namespace/account/purpose, tampered payloads, truncated or oversized keys and signatures, replayed nonces at the integrator layer, and keystores with the wrong password.
-4. Update the documentation in the same pull request, including `README.vi.md` if you can. If you cannot, say so and someone else will follow up.
-5. Make sure `npm run build` and `npm test` pass, and that no new dependency was added without discussion. Dependencies are a security surface here.
+1. If you want an existing issue, comment on it so two people do not write the same code. There is no assignment process beyond that comment, and an issue with no progress for a few weeks is open again.
+2. Open an issue first for anything that changes a format, adds a dependency, or widens scope. Small fixes and documentation corrections can go straight to a pull request.
+3. Work on a branch in your fork, and keep the change focused. One concern per pull request.
+4. Add or update tests. For validation and verification code, negative tests matter most: expired statements, wrong namespace/account/purpose, tampered payloads, truncated or oversized keys and signatures, replayed nonces at the integrator layer, and keystores with the wrong password.
+5. Update the documentation in the same pull request, including `README.vi.md` if you can. If you cannot, say so and someone else will follow up.
+6. Make sure `npm run typecheck` and `npm test` pass, and that no new dependency was added without discussion. Dependencies are a security surface here. Continuous integration is not running yet, so the test output in your pull request is what a reviewer has to go on.
+7. Push the branch to your fork and open a pull request against `main`. The template asks for the security effect and the test count. A maintainer reviews and merges; nothing merges automatically.
 
 ## Style
 
