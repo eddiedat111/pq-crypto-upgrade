@@ -2,7 +2,7 @@
 
 ## Audit status
 
-**v0.1 is unaudited and dev/testnet-oriented.** No independent security review has been done on this project — not on the statement encoding, the attestation format, the keystore handling, or the CLI.
+v0.1 is unaudited and dev/testnet-oriented. No independent security review has covered the statement encoding, the attestation format, the keystore handling, or the CLI.
 
 The cryptographic primitives come from `@noble/post-quantum` (ML-DSA-65, FIPS 204), `@noble/curves` (secp256k1), `@noble/hashes`, and Node's built-in `crypto` (scrypt + AES-256-GCM for the keystore). Using established primitives removes one class of mistake; it does not make the composition around them correct, and it is not an audit.
 
@@ -12,9 +12,9 @@ Formats may change before v1.0. Only the latest release is supported; older vers
 
 ## Reporting a vulnerability
 
-Please report security problems privately through **GitHub security advisories** for this repository (Security tab → Report a vulnerability) if that is available to you.
+Please report security problems privately through GitHub security advisories for this repository (Security tab, then Report a vulnerability) if that is available to you.
 
-If private reporting is not available, open a GitHub issue that says only that you have a security report and how to reach you — do not put exploit details for an unpatched issue in a public issue if you can avoid it. For problems that are not sensitive (hardening suggestions, documentation that overstates a guarantee, unsafe defaults), a normal public issue is fine and welcome.
+If private reporting is not available, open a GitHub issue that says only that you have a security report and how to reach you. Do not put exploit details for an unpatched issue in a public issue if you can avoid it. For problems that are not sensitive (hardening suggestions, documentation that overstates a guarantee, unsafe defaults), a normal public issue is fine.
 
 A useful report includes:
 
@@ -27,7 +27,7 @@ Please give maintainers a reasonable chance to fix an issue before publishing de
 
 ## Never send secrets
 
-**Never include a real secret key, keystore file, keystore password, seed phrase, or EVM private key in an issue, advisory, pull request, log, or screenshot** — not even a redacted-looking one, and not even if someone claiming to be a maintainer asks. Maintainers will never ask for your keys.
+Never include a real secret key, keystore file, keystore password, seed phrase, or EVM private key in an issue, advisory, pull request, log, or screenshot. That includes redacted-looking secrets and requests from someone claiming to be a maintainer. Maintainers will never ask for your keys.
 
 Reproduce problems with freshly generated test keys that hold nothing. If a real key may have been exposed, treat it as compromised: move anything it controls to a new key, and rotate or revoke the old one (see [migration playbooks](docs/migration-playbooks.md#key-rotation-and-revocation)).
 
